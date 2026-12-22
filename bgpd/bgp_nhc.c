@@ -82,3 +82,11 @@ void bgp_nhc_free(struct bgp_nhc *nhc)
 	bgp_nhc_tlvs_free(nhc->tlvs);
 	XFREE(MTYPE_BGP_NHC, nhc);
 }
+
+void bgp_nhc_bgpid_encode(uint8_t *value, const struct in_addr *router_id, as_t as)
+{
+	uint32_t as_net = htonl(as);
+
+	memcpy(value, router_id, IPV4_MAX_BYTELEN);
+	memcpy(value + IPV4_MAX_BYTELEN, &as_net, sizeof(as_net));
+}
